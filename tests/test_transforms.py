@@ -280,6 +280,10 @@ class TestSubstituteWords(unittest.TestCase):
             cases,
         )
 
+    def test_word_ending_in_apostrophe(self):
+        substitute = SubstituteWords({"tog'": "togʻ"})
+        assert substitute("tog' tog'lar tog',") == "togʻ tog'lar togʻ,"
+
     def test_words_with_non_word_edges(self):
         cases = [
             (["hello <unk> world"], ["hello unknown world"]),
